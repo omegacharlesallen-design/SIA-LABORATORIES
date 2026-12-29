@@ -48,37 +48,49 @@ const PAGE = String.raw`<!DOCTYPE html>
   <title>Python + Node.js Calculator</title>
   <style>
 * { box-sizing: border-box; }
-body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 16px;
-  background: #07142b; color: #e8fbff; font-family: "Segoe UI", system-ui, sans-serif; }
-main { width: 100%; max-width: 500px; padding: 30px; background: #08162c;
-  border: 1px solid #0e4a63; border-radius: 32px; }
-h1 { margin: 0 0 20px; text-align: center; font-size: 1.6rem; color: #9beeff; }
-#display { display: block; padding: 60px 24px 20px; margin-bottom: 20px; border-radius: 24px;
-  background: #020b17; font-size: 2.5rem; text-align: right; overflow-wrap: anywhere; }
-#keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
-button { border: 0; border-radius: 18px; background: #152944; color: inherit;
-  font: 600 1.4rem inherit; font-family: inherit; cursor: pointer; }
-#keys button { height: 72px; }
-button.tool { background: #1c4056; color: #7ee9ff; }
-button.op { background: linear-gradient(135deg, #007bff, #00d0ff); color: #fff; }
-button:hover { filter: brightness(1.2); }
-section { margin-top: 24px; padding: 16px; background: #020d1a; border-radius: 20px; }
-header { display: flex; justify-content: space-between; align-items: center; }
-h2 { margin: 0; font-size: 1.1rem; }
-#clearHistory { font-size: .9rem; padding: 8px 16px; background: #1c4056; }
-ul { list-style: none; padding: 0; max-height: 120px; overflow-y: auto; }
-li { padding: 6px 0; border-bottom: 1px solid #12304a; }
+body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px 16px;
+  background: #2f5d50; color: #24221d; font-family: "Trebuchet MS", "Segoe UI", sans-serif; }
+main { width: 100%; max-width: 400px; }
+/* paper tape feeding out of the top of the machine */
+section { margin: 0 28px; padding: 14px 18px 18px; background: #fffdf4;
+  font-family: "Courier New", monospace; }
+header { display: flex; justify-content: space-between; align-items: center;
+  border-bottom: 2px dashed #bdb7a4; padding-bottom: 8px; }
+h2 { margin: 0; font-size: .95rem; }
+#clearHistory { font: inherit; font-size: .85rem; border: 0; background: none;
+  color: #a33a19; text-decoration: underline; cursor: pointer; }
+ul { list-style: none; margin: 0; padding: 0; height: 120px; overflow-y: auto;
+  display: flex; flex-direction: column-reverse; }
+ul:empty::after { content: "Your answers print here"; margin: auto; color: #6d685a; }
+li { padding: 4px 0; text-align: right; overflow-wrap: anywhere; }
+/* the machine */
+.machine { padding: 22px; background: #d9d3c1; border-radius: 14px 14px 30px 30px;
+  border-top: 10px solid #4a463c; box-shadow: 0 10px 0 #a9a28d, 0 24px 30px #0006; }
+h1 { margin: 0 0 12px; font-size: 1rem; }
+#display { display: block; min-height: 96px; padding: 28px 16px 14px; margin-bottom: 20px;
+  border: 6px solid #4a463c; border-radius: 10px; background: #b7c9a0; color: #17210f;
+  font: bold 2.4rem "Courier New", monospace; text-align: right; overflow-wrap: anywhere; }
+#keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px 12px; }
+button:focus-visible { outline: 3px solid #1b5fd1; outline-offset: 3px; }
+#keys button { height: 62px; border: 0; border-radius: 10px; background: #fbf8ee;
+  color: inherit; font: bold 1.5rem "Trebuchet MS", sans-serif; cursor: pointer;
+  box-shadow: 0 5px 0 #969079; }
+#keys button.tool { background: #6b665b; color: #fff; box-shadow: 0 5px 0 #46423a; }
+#keys button.op { background: #e8622c; color: #1f0d04; box-shadow: 0 5px 0 #9c3a14; }
+#keys button:active { transform: translateY(4px); box-shadow: 0 1px 0 #46423a; }
   </style>
 </head>
 <body>
   <main>
-    <h1>Python + Node.js Calculator</h1>
-    <output id="display">0</output>
-    <div id="keys"></div>
     <section>
       <header><h2>Calculation History</h2><button id="clearHistory">Clear</button></header>
       <ul id="history"></ul>
     </section>
+    <div class="machine">
+      <h1>Python + Node.js Calculator</h1>
+      <output id="display">0</output>
+      <div id="keys"></div>
+    </div>
   </main>
   <script>
 const display = document.getElementById("display");
